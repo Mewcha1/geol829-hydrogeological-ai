@@ -25,3 +25,8 @@ Visit http://localhost:8000. Notebook outputs are precomputed; building the book
 ## Review before publication
 
 Confirm syllabus approval, instructor name, attribution, dataset permissions and any institutional accessibility requirements. This repository does not include third-party textbook PDFs or copied journal figures. Original lecture content and code are drafts for instructor review; choose an appropriate open license before making the course public. References link to official pages or DOI landing pages, which may require institutional access. No real field data are bundled.
+
+
+## Expanded second edition
+
+Eight chapter overviews and 74 separate, syllabus-numbered lesson pages with topic-level references, original worked illustrations and exercises. Existing practical notebooks and saved outputs are retained.

@@ -34,7 +34,7 @@ By the end of the course students will be able to:
 
 ## How to use this book
 
-Read the lecture notes first, then run the associated notebook. Each notebook contains a reproducible worked example and exercises; change parameters, rerun cells and interpret the plots. The provided examples are synthetic teaching datasets unless explicitly stated otherwise. They are not observations from Ethiopia, Florida or any real aquifer. Replace them with documented real observations for the research project. See [data sources](appendices/datasets.md) and [getting started](getting-started.md).
+Expand any chapter in the left navigation to access its numbered syllabus lessons. Each of the 74 lessons contains a groundwater example, an exercise, and direct links to textbooks and published research papers. Read the lecture notes first, then run the associated notebook. Each notebook contains a reproducible worked example and exercises; change parameters, rerun cells and interpret the plots. The provided examples are synthetic teaching datasets unless explicitly stated otherwise. They are not observations from Ethiopia, Florida or any real aquifer. Replace them with documented real observations for the research project. See [data sources](appendices/datasets.md) and [getting started](getting-started.md).
 
 The core book can be read without a Python installation. Use the notebook download button or, after publication, the launch links for Binder/Colab. Running code in the hosted book requires a separate compute service; GitHub Pages itself is static.
 

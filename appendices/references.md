@@ -42,3 +42,15 @@ For each paper, record the research question, aquifer context, observation and l
 ## Software references
 
 [scikit-learn user guide](https://scikit-learn.org/stable/user_guide.html), [XGBoost](https://xgboost.readthedocs.io/), [PyTorch](https://pytorch.org/tutorials/), [SHAP](https://shap.readthedocs.io/), [FloPy](https://flopy.readthedocs.io/), [USGS MODFLOW 6](https://www.usgs.gov/software/modflow-6-usgs-modular-hydrologic-model), [QGIS](https://docs.qgis.org/), [Google Earth Engine](https://developers.google.com/earth-engine/).
+
+
+## Additional topic-specific publications and resources
+
+- [Wunsch, Liesch and Broda (2021), Groundwater level forecasting with artificial neural networks: comparison of LSTM, CNN and NARX](https://doi.org/10.5194/hess-25-1671-2021).
+- [Karniadakis et al. (2021), Physics-informed machine learning](https://doi.org/10.1038/s42254-021-00314-5).
+- [Podgorski and Berg (2020), Global threat of arsenic in groundwater](https://doi.org/10.1126/science.aba1510).
+- [Ransom et al. (2021 online), Machine learning predictions of nitrate in groundwater used for drinking supply in the conterminous United States](https://pubs.usgs.gov/publication/70225673).
+- [Ester et al. (1996), A density-based algorithm for discovering clusters in large spatial databases with noise](https://cdn.aaai.org/KDD/1996/KDD96-037.pdf).
+- [scikit-learn user guide (technical documentation and examples)](https://scikit-learn.org/stable/user_guide.html).
+- [USGS public nitrate modeling data release](https://doi.org/10.5066/P9RT579Z) — optional real-data assignment.
+- [ISLP author teaching slides and notebooks](https://www.statlearning.com/resources-python) — review author reuse terms before redistribution.
