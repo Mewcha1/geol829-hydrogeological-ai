@@ -1,0 +1,40 @@
+format: jb-book
+root: intro
+parts:
+- caption: Start here
+  chapters:
+  - file: getting-started
+- caption: Course chapters
+  chapters:
+  - file: chapters/01-fundamentals
+    sections:
+    - file: labs/01-baseline
+  - file: chapters/02-data
+    sections:
+    - file: labs/02-preprocessing
+  - file: chapters/03-machine-learning
+    sections:
+    - file: labs/03-algorithms
+  - file: chapters/04-deep-learning
+    sections:
+    - file: labs/04-neural-networks
+  - file: chapters/05-applications
+    sections:
+    - file: labs/05-groundwater-applications
+  - file: chapters/06-integration
+    sections:
+    - file: labs/06-spatial-physics
+  - file: chapters/07-evaluation
+    sections:
+    - file: labs/07-validation
+  - file: chapters/08-research
+    sections:
+    - file: labs/08-transfer-research
+- caption: Research and resources
+  chapters:
+  - file: appendices/project
+  - file: appendices/datasets
+    sections:
+    - file: labs/09-real-data
+  - file: appendices/references
+  - file: appendices/solutions
