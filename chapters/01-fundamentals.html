@@ -1,0 +1,752 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Chapter 1. Fundamentals of AI and Machine Learning in Hydrogeology &#8212; AI and Machine Learning in Water Resources Studies</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=9f0a5d90" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'chapters/01-fundamentals';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Lab 1. From a groundwater question to a baseline forecast" href="../labs/01-baseline.html" />
+    <link rel="prev" title="Getting started: scientific Python and Jupyter" href="../getting-started.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.svg" class="logo__image only-light" alt="AI and Machine Learning in Water Resources Studies - Home"/>
+    <img src="../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="AI and Machine Learning in Water Resources Studies - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Welcome to AI and Machine Learning in Water Resources Studies
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started: scientific Python and Jupyter</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Course chapters</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Chapter 1. Fundamentals of AI and Machine Learning in Hydrogeology</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../labs/01-baseline.html">Lab 1. From a groundwater question to a baseline forecast</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="02-data.html">Chapter 2. Hydrogeological Data Preparation and Statistical Learning</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../labs/02-preprocessing.html">Lab 2. Hydrogeological preprocessing, exploratory analysis and PCA</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="03-machine-learning.html">Chapter 3. Supervised and Unsupervised Machine Learning Techniques</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../labs/03-algorithms.html">Lab 3. Conventional ML and hydrochemical clustering</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="04-deep-learning.html">Chapter 4. Artificial Neural Networks and Deep Learning in Groundwater Studies</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../labs/04-neural-networks.html">Lab 4. MLP, CNN and LSTM for groundwater prediction</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="05-applications.html">Chapter 5. Applications of AI and ML in Groundwater Assessment and Management</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../labs/05-groundwater-applications.html">Lab 5. Groundwater recharge, productivity, quality and management</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="06-integration.html">Chapter 6. Integration of AI with GIS, Remote Sensing, Geostatistics, and Numerical Modeling</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../labs/06-spatial-physics.html">Lab 6. Spatial learning, geostatistics and physics-informed modeling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="07-evaluation.html">Chapter 7. Model Performance Evaluation, Interpretability, and Uncertainty Analysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../labs/07-validation.html">Lab 7. Evaluation, uncertainty and explainable AI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="08-research.html">Chapter 8. Advanced Research Applications and Emerging Trends in Hydrogeological AI</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../labs/08-transfer-research.html">Lab 8. Transfer learning, stress testing and early warning</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Research and resources</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../appendices/project.html">Doctoral research project and assessment</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../appendices/datasets.html">Data sources and real-data practical work</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../labs/09-real-data.html">Lab 9 (optional). Real groundwater records</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../appendices/references.html">Reference library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../appendices/solutions.html">Instructor guidance and exercise hints</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/Mewcha1/geol829-hydrogeological-ai" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/chapters/01-fundamentals.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Chapter 1. Fundamentals of AI and Machine Learning in Hydrogeology</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#learning-objectives">Learning objectives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#development-and-evolution-of-ai-and-ml-in-hydrogeological-sciences">1.1. Development and evolution of AI and ML in hydrogeological sciences</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fundamental-concepts-of-ai-machine-learning-and-deep-learning">1.2. Fundamental concepts of AI, machine learning, and deep learning</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#types-and-classification-of-machine-learning-algorithms">1.3. Types and classification of machine learning algorithms</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-driven-versus-conventional-statistical-and-physical-based-modeling-approaches">1.4. Data-driven versus conventional statistical and physical-based modeling approaches</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#characteristics-and-sources-of-hydrogeological-datasets">1.5. Characteristics and sources of hydrogeological datasets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#applications-of-ai-in-groundwater-exploration-assessment-and-management">1.6. Applications of AI in groundwater exploration, assessment, and management</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#opportunities-challenges-and-limitations-of-ai-in-hydrogeological-investigations">1.7. Opportunities, challenges, and limitations of AI in hydrogeological investigations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-calculation">Worked calculation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#practical-session-and-exercises">Practical session and exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-and-discussion">Reading and discussion</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="chapter-1-fundamentals-of-ai-and-machine-learning-in-hydrogeology">
+<h1>Chapter 1. Fundamentals of AI and Machine Learning in Hydrogeology<a class="headerlink" href="#chapter-1-fundamentals-of-ai-and-machine-learning-in-hydrogeology" title="Link to this heading">#</a></h1>
+<section id="learning-objectives">
+<h2>Learning objectives<a class="headerlink" href="#learning-objectives" title="Link to this heading">#</a></h2>
+<p>Distinguish AI, ML and deep learning; formulate prediction and inference problems; identify hydrogeological data sources; explain physical and statistical model differences; establish meaningful baselines and recognize limits of prediction.</p>
+</section>
+<section id="development-and-evolution-of-ai-and-ml-in-hydrogeological-sciences">
+<h2>1.1. Development and evolution of AI and ML in hydrogeological sciences<a class="headerlink" href="#development-and-evolution-of-ai-and-ml-in-hydrogeological-sciences" title="Link to this heading">#</a></h2>
+<p>Early hydrogeological computation emphasized analytical solutions, deterministic numerical models and statistical regionalization. Geostatistics made spatial dependence explicit through variograms and kriging. Artificial neural networks subsequently offered a flexible alternative for nonlinear rainfall–head and water-quality relations. Tree ensembles and kernel methods gained popularity for heterogeneous tabular and spatial predictors; deep networks expanded applications to sequential and gridded observations. The contemporary direction is not simply replacement of physics, but an integration of observations, process simulation and statistical learning. See <a class="reference external" href="https://doi.org/10.1029/2018WR022643">Shen (2018)</a> and <a class="reference external" href="https://doi.org/10.1016/j.jhydrol.2026.136499">Secci et al. (2026)</a>.</p>
+<p>A useful historical distinction is between <strong>prediction</strong>, <strong>parameter estimation</strong>, <strong>process explanation</strong>, and <strong>decision support</strong>. Improvements in prediction do not automatically advance the other three. A neural network can reproduce an observed head record but still be unreliable under a new pumping regime. Scientific progress requires evaluating the predictions against hydrogeological knowledge and independent evidence.</p>
+</section>
+<section id="fundamental-concepts-of-ai-machine-learning-and-deep-learning">
+<h2>1.2. Fundamental concepts of AI, machine learning, and deep learning<a class="headerlink" href="#fundamental-concepts-of-ai-machine-learning-and-deep-learning" title="Link to this heading">#</a></h2>
+<p>AI is the broad field of computational systems performing tasks associated with intelligent behavior. ML is a subset in which an algorithm estimates a relationship from data; deep learning is a family of ML methods using multi-layer neural networks. AI also includes knowledge-based reasoning, optimization and generative methods. A groundwater model can use ML without being a deep neural network.</p>
+<p>Consider <span class="math notranslate nohighlight">\(n\)</span> labeled examples <span class="math notranslate nohighlight">\((\mathbf{x}_i,y_i)\)</span>. A supervised estimator learns parameters <span class="math notranslate nohighlight">\(\theta\)</span> by minimizing a loss:</p>
+<div class="math notranslate nohighlight">
+\[\hat\theta=\arg\min_\theta\left[\frac1n\sum_{i=1}^{n}L(y_i,f_\theta(\mathbf{x}_i))+\lambda\Omega(\theta)\right].\]</div>
+<p>Here <span class="math notranslate nohighlight">\(\mathbf{x}\)</span> contains predictors, <span class="math notranslate nohighlight">\(y\)</span> is the target, <span class="math notranslate nohighlight">\(L\)</span> penalizes error, and <span class="math notranslate nohighlight">\(\Omega\)</span> discourages complexity. For groundwater-head regression, squared error has units m². A classification model instead predicts a probability of an event, such as nitrate exceeding a stated threshold. Parameters are learned from training samples; hyperparameters such as tree depth or regularization are selected using validation data.</p>
+<div class="note admonition">
+<p class="admonition-title">Example: formulate the task first</p>
+<p>Predict tomorrow’s hydraulic head at a monitored well using rainfall observed through today, today’s head and scheduled pumping. Define the forecast issue time, lead time, datum, available inputs and evaluation period before selecting an algorithm. A retrospective estimate using tomorrow’s measured rainfall is a different task.</p>
+</div>
+</section>
+<section id="types-and-classification-of-machine-learning-algorithms">
+<h2>1.3. Types and classification of machine learning algorithms<a class="headerlink" href="#types-and-classification-of-machine-learning-algorithms" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Learning type</p></th>
+<th class="head"><p>Information</p></th>
+<th class="head"><p>Example in hydrogeology</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Supervised regression</p></td>
+<td><p>Continuous labels</p></td>
+<td><p>Predict well yield or head</p></td>
+</tr>
+<tr class="row-odd"><td><p>Supervised classification</p></td>
+<td><p>Discrete labels</p></td>
+<td><p>Predict nitrate exceedance</p></td>
+</tr>
+<tr class="row-even"><td><p>Unsupervised learning</p></td>
+<td><p>Predictors without labels</p></td>
+<td><p>Discover hydrochemical groups</p></td>
+</tr>
+<tr class="row-odd"><td><p>Semi-supervised learning</p></td>
+<td><p>Few labels, many unlabeled data</p></td>
+<td><p>Regional mapping with sparse boreholes</p></td>
+</tr>
+<tr class="row-even"><td><p>Self-supervised learning</p></td>
+<td><p>Targets constructed from data</p></td>
+<td><p>Learn representations of satellite or time-series inputs</p></td>
+</tr>
+<tr class="row-odd"><td><p>Reinforcement learning</p></td>
+<td><p>State, action, reward</p></td>
+<td><p>Explore abstraction policies in a validated simulator</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These categories concern how the model learns, not its architecture. An ANN may be trained for supervised regression, classification or self-supervised representation learning. Ensemble learning aggregates estimators; transfer learning adapts information learned in one domain to another. Neither is a mutually exclusive learning category.</p>
+</section>
+<section id="data-driven-versus-conventional-statistical-and-physical-based-modeling-approaches">
+<h2>1.4. Data-driven versus conventional statistical and physical-based modeling approaches<a class="headerlink" href="#data-driven-versus-conventional-statistical-and-physical-based-modeling-approaches" title="Link to this heading">#</a></h2>
+<p>Darcy’s law expresses a physical relationship:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{q}=-\mathbf{K}\nabla h,\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mathbf{q}\)</span> is specific discharge (m/day), <span class="math notranslate nohighlight">\(\mathbf{K}\)</span> is the conductivity tensor (m/day), and <span class="math notranslate nohighlight">\(h\)</span> is hydraulic head (m). Saturated confined groundwater flow can be written as</p>
+<div class="math notranslate nohighlight">
+\[S_s\frac{\partial h}{\partial t}=\nabla\cdot(\mathbf{K}\nabla h)+W,\]</div>
+<p>where specific storage <span class="math notranslate nohighlight">\(S_s\)</span> has units m⁻¹ and volumetric source <span class="math notranslate nohighlight">\(W\)</span> has units day⁻¹. Boundary conditions, initial conditions and aquifer properties are needed. Variable-density flow needs additional equations and careful treatment of head definitions.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Approach</p></th>
+<th class="head"><p>Strength</p></th>
+<th class="head"><p>Limitation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Physical simulation</p></td>
+<td><p>Conservation, boundary conditions, scenario analysis</p></td>
+<td><p>Parameter uncertainty, structural error, computational cost</p></td>
+</tr>
+<tr class="row-odd"><td><p>Conventional regression</p></td>
+<td><p>Transparent relationships and statistical inference under assumptions</p></td>
+<td><p>Limited form; residual dependence can invalidate inference</p></td>
+</tr>
+<tr class="row-even"><td><p>ML</p></td>
+<td><p>Nonlinear patterns, high-dimensional predictors, efficient inference</p></td>
+<td><p>Data dependence, extrapolation risk, limited causal interpretation</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hybrid model</p></td>
+<td><p>Uses complementary physical and learned components</p></td>
+<td><p>Coupled errors and validation complexity</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Statistics and ML overlap; linear regression is both a statistical method and a supervised algorithm. A physical model is not automatically accurate either: uncertainty in hydraulic conductivity or recharge may dominate. Compare methods against the same target, data and deployment conditions.</p>
+</section>
+<section id="characteristics-and-sources-of-hydrogeological-datasets">
+<h2>1.5. Characteristics and sources of hydrogeological datasets<a class="headerlink" href="#characteristics-and-sources-of-hydrogeological-datasets" title="Link to this heading">#</a></h2>
+<p>Hydraulic head measurements have a vertical reference and screened interval; well yield depends on pumping duration and construction; hydrochemical concentrations require units, sampling dates and detection limits. Weather, land cover, soil, geology, geophysical logs and satellite imagery have different spatial and temporal support. A point measurement should not be treated as the exact mean of a raster cell. Sparse or preferentially located wells can bias regional maps.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Source</p></th>
+<th class="head"><p>Typical features</p></th>
+<th class="head"><p>Important checks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Wells/piezometers</p></td>
+<td><p>Head, depth to water, yield, screen depth</p></td>
+<td><p>Datum, units, duplicates, pumping effects</p></td>
+</tr>
+<tr class="row-odd"><td><p>Geology/geophysics</p></td>
+<td><p>Lithology, faults, resistivity</p></td>
+<td><p>Nonuniqueness, scale, interpretation</p></td>
+</tr>
+<tr class="row-even"><td><p>Hydrochemistry</p></td>
+<td><p>Major ions, nitrate, EC, pH</p></td>
+<td><p>Detection limits, ion balance, species and units</p></td>
+</tr>
+<tr class="row-odd"><td><p>Climate</p></td>
+<td><p>Rainfall, PET, temperature</p></td>
+<td><p>Temporal aggregation, missingness</p></td>
+</tr>
+<tr class="row-even"><td><p>Earth observation</p></td>
+<td><p>Terrain, vegetation, storage anomalies</p></td>
+<td><p>Resolution, retrieval uncertainty, cloud masks</p></td>
+</tr>
+<tr class="row-odd"><td><p>Simulation</p></td>
+<td><p>Recharge, head, fluxes, parameters</p></td>
+<td><p>Calibration, boundary assumptions, dependence on observed data</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>See <a class="reference internal" href="../appendices/datasets.html"><span class="std std-doc">datasets</span></a> for source portals and metadata requirements.</p>
+</section>
+<section id="applications-of-ai-in-groundwater-exploration-assessment-and-management">
+<h2>1.6. Applications of AI in groundwater exploration, assessment, and management<a class="headerlink" href="#applications-of-ai-in-groundwater-exploration-assessment-and-management" title="Link to this heading">#</a></h2>
+<p>For exploration, labeled well productivity may be related to terrain, fracture patterns, lithology and rainfall. For assessment, time series of heads or recharge estimates can be predicted at specified lead times. For management, ML may approximate expensive numerical simulations or screen monitoring records for anomalies. Each task has different evaluation needs: spatial holdout for a new well, forward-in-time holdout for a future forecast, scenario holdout for a new climate/pumping condition. The <a class="reference external" href="https://doi.org/10.1007/s13201-026-02964-1">groundwater mapping review</a> provides a starting point for discussing the difference between map accuracy and practical field adoption.</p>
+</section>
+<section id="opportunities-challenges-and-limitations-of-ai-in-hydrogeological-investigations">
+<h2>1.7. Opportunities, challenges, and limitations of AI in hydrogeological investigations<a class="headerlink" href="#opportunities-challenges-and-limitations-of-ai-in-hydrogeological-investigations" title="Link to this heading">#</a></h2>
+<p>A model can learn spurious correlations from geography, seasonal signals and measurement practices. If well locations cluster along accessible roads, apparent high accuracy may say more about sampling than the aquifer. If training and test periods overlap, autocorrelation can inflate predictive skill. Climate nonstationarity, new pumping rates and geology absent from training can break generalization. Uncertainty, physically plausible signs and magnitudes, independent testing and field validation are therefore essential.</p>
+<div class="important admonition">
+<p class="admonition-title">Scientific claim checklist</p>
+<p>Specify the intended population, space and time domain; compare simple baselines; separate evaluation data; quantify errors and uncertainty; document limitations; distinguish predictive association from causal or process claims.</p>
+</div>
+</section>
+<section id="worked-calculation">
+<h2>Worked calculation<a class="headerlink" href="#worked-calculation" title="Link to this heading">#</a></h2>
+<p>Suppose yesterday’s and today’s heads are 12.0 and 12.2 m. A persistence forecast for tomorrow is 12.2 m, while a trained ML model predicts 12.4 m. If tomorrow’s observation is 12.3 m, both have an absolute error of 0.1 m. A single observation cannot establish superiority. Over many independent forecast dates, compare mean errors, timing of extremes and performance against a seasonal baseline.</p>
+</section>
+<section id="practical-session-and-exercises">
+<h2>Practical session and exercises<a class="headerlink" href="#practical-session-and-exercises" title="Link to this heading">#</a></h2>
+<p>Open <a class="reference internal" href="../labs/01-baseline.html"><span class="std std-doc">Lab 1: baseline groundwater forecasting</span></a>. Compare persistence, linear regression and a tree ensemble on a forward-time split. Explain why a random split is inappropriate here.</p>
+<ol class="arabic simple">
+<li><p>Formulate a groundwater recharge prediction problem with explicit target, predictors, scale and validation strategy.</p></li>
+<li><p>Explain two reasons why predictive accuracy does not establish a physical mechanism.</p></li>
+<li><p>Design an assessment for a model predicting head under a pumping regime outside the historical training range.</p></li>
+</ol>
+</section>
+<section id="reading-and-discussion">
+<h2>Reading and discussion<a class="headerlink" href="#reading-and-discussion" title="Link to this heading">#</a></h2>
+<p>Required: <a class="reference external" href="https://www.statlearning.com/">ISLP, Chapters 1–2</a>; <a class="reference external" href="https://doi.org/10.1029/2018WR022643">Shen (2018)</a>. Further: <a class="reference external" href="https://doi.org/10.1007/s13201-026-02964-1">Martínez-Santos et al. (2026)</a>, <a class="reference external" href="https://doi.org/10.1029/2020WR028091">Nearing et al. (2021)</a>, <a class="reference external" href="https://gw-project.org/books/">Groundwater Project</a>. Discuss which groundwater questions require causal or physical reasoning rather than only prediction.</p>
+</section>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./chapters"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../getting-started.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Getting started: scientific Python and Jupyter</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../labs/01-baseline.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Lab 1. From a groundwater question to a baseline forecast</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#learning-objectives">Learning objectives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#development-and-evolution-of-ai-and-ml-in-hydrogeological-sciences">1.1. Development and evolution of AI and ML in hydrogeological sciences</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fundamental-concepts-of-ai-machine-learning-and-deep-learning">1.2. Fundamental concepts of AI, machine learning, and deep learning</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#types-and-classification-of-machine-learning-algorithms">1.3. Types and classification of machine learning algorithms</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-driven-versus-conventional-statistical-and-physical-based-modeling-approaches">1.4. Data-driven versus conventional statistical and physical-based modeling approaches</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#characteristics-and-sources-of-hydrogeological-datasets">1.5. Characteristics and sources of hydrogeological datasets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#applications-of-ai-in-groundwater-exploration-assessment-and-management">1.6. Applications of AI in groundwater exploration, assessment, and management</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#opportunities-challenges-and-limitations-of-ai-in-hydrogeological-investigations">1.7. Opportunities, challenges, and limitations of AI in hydrogeological investigations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-calculation">Worked calculation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#practical-session-and-exercises">Practical session and exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-and-discussion">Reading and discussion</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Geol 829 | Mekelle University
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

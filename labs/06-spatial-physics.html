@@ -1,0 +1,835 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Lab 6. Spatial learning, geostatistics and physics-informed modeling &#8212; AI and Machine Learning in Water Resources Studies</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=9f0a5d90" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'labs/06-spatial-physics';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Chapter 7. Model Performance Evaluation, Interpretability, and Uncertainty Analysis" href="../chapters/07-evaluation.html" />
+    <link rel="prev" title="Chapter 6. Integration of AI with GIS, Remote Sensing, Geostatistics, and Numerical Modeling" href="../chapters/06-integration.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.svg" class="logo__image only-light" alt="AI and Machine Learning in Water Resources Studies - Home"/>
+    <img src="../_static/logo.svg" class="logo__image only-dark pst-js-only" alt="AI and Machine Learning in Water Resources Studies - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Welcome to AI and Machine Learning in Water Resources Studies
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started: scientific Python and Jupyter</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Course chapters</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../chapters/01-fundamentals.html">Chapter 1. Fundamentals of AI and Machine Learning in Hydrogeology</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="01-baseline.html">Lab 1. From a groundwater question to a baseline forecast</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../chapters/02-data.html">Chapter 2. Hydrogeological Data Preparation and Statistical Learning</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="02-preprocessing.html">Lab 2. Hydrogeological preprocessing, exploratory analysis and PCA</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../chapters/03-machine-learning.html">Chapter 3. Supervised and Unsupervised Machine Learning Techniques</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="03-algorithms.html">Lab 3. Conventional ML and hydrochemical clustering</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../chapters/04-deep-learning.html">Chapter 4. Artificial Neural Networks and Deep Learning in Groundwater Studies</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="04-neural-networks.html">Lab 4. MLP, CNN and LSTM for groundwater prediction</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../chapters/05-applications.html">Chapter 5. Applications of AI and ML in Groundwater Assessment and Management</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="05-groundwater-applications.html">Lab 5. Groundwater recharge, productivity, quality and management</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../chapters/06-integration.html">Chapter 6. Integration of AI with GIS, Remote Sensing, Geostatistics, and Numerical Modeling</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Lab 6. Spatial learning, geostatistics and physics-informed modeling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../chapters/07-evaluation.html">Chapter 7. Model Performance Evaluation, Interpretability, and Uncertainty Analysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="07-validation.html">Lab 7. Evaluation, uncertainty and explainable AI</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../chapters/08-research.html">Chapter 8. Advanced Research Applications and Emerging Trends in Hydrogeological AI</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="08-transfer-research.html">Lab 8. Transfer learning, stress testing and early warning</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Research and resources</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../appendices/project.html">Doctoral research project and assessment</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../appendices/datasets.html">Data sources and real-data practical work</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="09-real-data.html">Lab 9 (optional). Real groundwater records</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../appendices/references.html">Reference library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../appendices/solutions.html">Instructor guidance and exercise hints</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://mybinder.org/v2/gh/Mewcha1/geol829-hydrogeological-ai/main?urlpath=lab/tree/labs/06-spatial-physics.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Binder"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Binder logo" src="../_static/images/logo_binder.svg">
+  </span>
+<span class="btn__text-container">Binder</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://colab.research.google.com/github/Mewcha1/geol829-hydrogeological-ai/blob/main/labs/06-spatial-physics.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Colab"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Colab logo" src="../_static/images/logo_colab.png">
+  </span>
+<span class="btn__text-container">Colab</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+<a href="https://github.com/Mewcha1/geol829-hydrogeological-ai" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/labs/06-spatial-physics.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Lab 6. Spatial learning, geostatistics and physics-informed modeling</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#idw-trend-learning-and-residual-interpolation">1. IDW, trend learning and residual interpolation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-physical-groundwater-solution-and-ml-surrogate">2. A physical groundwater solution and ML surrogate</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physics-informed-neural-network-with-hard-boundary-conditions">3. Physics-informed neural network with hard boundary conditions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lab-6-spatial-learning-geostatistics-and-physics-informed-modeling">
+<h1>Lab 6. Spatial learning, geostatistics and physics-informed modeling<a class="headerlink" href="#lab-6-spatial-learning-geostatistics-and-physics-informed-modeling" title="Link to this heading">#</a></h1>
+<p><strong>Objectives:</strong> compare random and spatial-block validation, interpolate a synthetic head field, combine a learned trend with spatial residuals, emulate an analytical groundwater solution and impose a differential-equation constraint. Synthetic coordinates are planar km, not a real CRS.</p>
+<p><strong>Data provenance:</strong> All numerical observations in this notebook are synthetic and generated with a fixed seed for instruction. They are not measurements from a real aquifer. Do not cite the numeric results as field evidence. Run the cells in order. Edit the parameter values and rerun to investigate sensitivity.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'OMP_NUM_THREADS'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'1'</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'OPENBLAS_NUM_THREADS'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'1'</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s1">'MKL_NUM_THREADS'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'1'</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">mean_absolute_error</span><span class="p">,</span> <span class="n">mean_squared_error</span><span class="p">,</span> <span class="n">r2_score</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s1">'figure.dpi'</span><span class="p">:</span> <span class="mi">110</span><span class="p">,</span> <span class="s1">'axes.grid'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s1">'grid.alpha'</span><span class="p">:</span> <span class="mf">.18</span><span class="p">})</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">829</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">scores</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s1">'MAE'</span><span class="p">:</span> <span class="n">mean_absolute_error</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="n">p</span><span class="p">),</span> <span class="s1">'RMSE'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">mean_squared_error</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="n">p</span><span class="p">)),</span> <span class="s1">'R2/NSE'</span><span class="p">:</span> <span class="n">r2_score</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="n">p</span><span class="p">)}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomForestRegressor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">GroupShuffleSplit</span><span class="p">,</span><span class="n">train_test_split</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.spatial.distance</span><span class="w"> </span><span class="kn">import</span> <span class="n">cdist</span><span class="p">,</span><span class="n">pdist</span>
+<span class="n">n</span><span class="o">=</span><span class="mi">420</span><span class="p">;</span> <span class="n">xy</span><span class="o">=</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">100</span><span class="p">,(</span><span class="n">n</span><span class="p">,</span><span class="mi">2</span><span class="p">));</span> <span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="o">=</span><span class="n">xy</span><span class="o">.</span><span class="n">T</span>
+<span class="c1"># Smooth trend plus local spatial structure; the latter is intentionally not observed as a predictor.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">make_features</span><span class="p">(</span><span class="n">xy</span><span class="p">):</span>
+    <span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="o">=</span><span class="n">xy</span><span class="o">.</span><span class="n">T</span><span class="p">;</span> <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="mi">25</span><span class="o">+</span><span class="mf">.08</span><span class="o">*</span><span class="n">x</span><span class="o">+</span><span class="mf">.04</span><span class="o">*</span><span class="n">y</span><span class="o">+</span><span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="o">/</span><span class="mi">18</span><span class="p">),</span><span class="mi">650</span><span class="o">+</span><span class="mi">3</span><span class="o">*</span><span class="n">y</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">y</span><span class="o">/</span><span class="mi">13</span><span class="p">)])</span>
+<span class="n">X</span><span class="o">=</span><span class="n">make_features</span><span class="p">(</span><span class="n">xy</span><span class="p">);</span> <span class="n">true</span><span class="o">=</span><span class="mi">7</span><span class="o">+</span><span class="mf">.28</span><span class="o">*</span><span class="n">X</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="mf">.004</span><span class="o">*</span><span class="n">X</span><span class="p">[:,</span><span class="mi">1</span><span class="p">]</span><span class="o">+</span><span class="mf">1.2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="o">/</span><span class="mi">9</span><span class="p">)</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">y</span><span class="o">/</span><span class="mi">15</span><span class="p">)</span><span class="o">+</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mf">.13</span><span class="p">,</span><span class="n">n</span><span class="p">)</span>
+<span class="n">block</span><span class="o">=</span><span class="p">(</span><span class="n">x</span><span class="o">//</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="o">+</span><span class="mi">5</span><span class="o">*</span><span class="p">(</span><span class="n">y</span><span class="o">//</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">random_tr</span><span class="p">,</span><span class="n">random_te</span><span class="o">=</span><span class="n">train_test_split</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">),</span><span class="n">test_size</span><span class="o">=</span><span class="mf">.25</span><span class="p">,</span><span class="n">random_state</span><span class="o">=</span><span class="mi">829</span><span class="p">)</span>
+<span class="n">tr</span><span class="p">,</span><span class="n">te</span><span class="o">=</span><span class="nb">next</span><span class="p">(</span><span class="n">GroupShuffleSplit</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">test_size</span><span class="o">=</span><span class="mf">.25</span><span class="p">,</span><span class="n">random_state</span><span class="o">=</span><span class="mi">829</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="n">groups</span><span class="o">=</span><span class="n">block</span><span class="p">))</span>
+<span class="k">assert</span> <span class="nb">set</span><span class="p">(</span><span class="n">block</span><span class="p">[</span><span class="n">tr</span><span class="p">])</span><span class="o">.</span><span class="n">isdisjoint</span><span class="p">(</span><span class="n">block</span><span class="p">[</span><span class="n">te</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">j</span> <span class="ow">in</span> <span class="p">[(</span><span class="s1">'Random'</span><span class="p">,</span><span class="n">random_tr</span><span class="p">,</span><span class="n">random_te</span><span class="p">),(</span><span class="s1">'Spatial blocks'</span><span class="p">,</span><span class="n">tr</span><span class="p">,</span><span class="n">te</span><span class="p">)]:</span>
+    <span class="n">rf</span><span class="o">=</span><span class="n">RandomForestRegressor</span><span class="p">(</span><span class="n">n_estimators</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span><span class="n">min_samples_leaf</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span><span class="n">n_jobs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">random_state</span><span class="o">=</span><span class="mi">829</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="n">true</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span> <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="n">scores</span><span class="p">(</span><span class="n">true</span><span class="p">[</span><span class="n">j</span><span class="p">],</span><span class="n">rf</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">j</span><span class="p">])))</span>
+<span class="n">fig</span><span class="p">,</span><span class="n">ax</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="mi">5</span><span class="p">));</span> <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">tr</span><span class="p">],</span><span class="n">y</span><span class="p">[</span><span class="n">tr</span><span class="p">],</span><span class="n">s</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span><span class="n">label</span><span class="o">=</span><span class="s1">'Train'</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">te</span><span class="p">],</span><span class="n">y</span><span class="p">[</span><span class="n">te</span><span class="p">],</span><span class="n">s</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span><span class="n">label</span><span class="o">=</span><span class="s1">'Test'</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s1">'East (km)'</span><span class="p">,</span><span class="n">ylabel</span><span class="o">=</span><span class="s1">'North (km)'</span><span class="p">,</span><span class="n">aspect</span><span class="o">=</span><span class="s1">'equal'</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Random {'MAE': 0.2768014091415635, 'RMSE': np.float64(0.35018995335644404), 'R2/NSE': 0.8689151894455155}
+Spatial blocks {'MAE': 0.4549110925071565, 'RMSE': np.float64(0.5544672225566563), 'R2/NSE': 0.3919206838006971}
+</pre></div>
+</div>
+<img alt="../_images/fb3c4fc6c5ca1d2aeb2b7255fc9aaa33df6ab177da64bae088ed964b00d79184.png" src="../_images/fb3c4fc6c5ca1d2aeb2b7255fc9aaa33df6ab177da64bae088ed964b00d79184.png" />
+</div>
+</div>
+<section id="idw-trend-learning-and-residual-interpolation">
+<h2>1. IDW, trend learning and residual interpolation<a class="headerlink" href="#idw-trend-learning-and-residual-interpolation" title="Link to this heading">#</a></h2>
+<p>IDW weights observations by distance. We also calculate an empirical residual semivariogram and demonstrate ordinary kriging with a simple fixed exponential covariance. Its parameters are illustrative, not fitted to the test data. A learned trend plus kriged residuals is regression kriging; in a real study estimate and validate covariance, potentially using cross-fitted training residuals. Here in-sample trend residuals are used for a transparent teaching example.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ridge</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_pipeline</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">StandardScaler</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">idw</span><span class="p">(</span><span class="n">train_xy</span><span class="p">,</span><span class="n">train_y</span><span class="p">,</span><span class="n">new_xy</span><span class="p">,</span><span class="n">power</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+    <span class="n">d</span><span class="o">=</span><span class="n">cdist</span><span class="p">(</span><span class="n">new_xy</span><span class="p">,</span><span class="n">train_xy</span><span class="p">);</span> <span class="n">w</span><span class="o">=</span><span class="mi">1</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">d</span><span class="p">,</span><span class="mf">1e-6</span><span class="p">)</span><span class="o">**</span><span class="n">power</span><span class="p">;</span> <span class="k">return</span> <span class="p">(</span><span class="n">w</span><span class="nd">@train_y</span><span class="p">)</span><span class="o">/</span><span class="n">w</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">trend</span><span class="o">=</span><span class="n">make_pipeline</span><span class="p">(</span><span class="n">StandardScaler</span><span class="p">(),</span><span class="n">Ridge</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">tr</span><span class="p">],</span><span class="n">true</span><span class="p">[</span><span class="n">tr</span><span class="p">]);</span> <span class="n">residual</span><span class="o">=</span><span class="n">true</span><span class="p">[</span><span class="n">tr</span><span class="p">]</span><span class="o">-</span><span class="n">trend</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">tr</span><span class="p">])</span>
+<span class="n">d</span><span class="o">=</span><span class="n">pdist</span><span class="p">(</span><span class="n">xy</span><span class="p">[</span><span class="n">tr</span><span class="p">]);</span> <span class="n">semi</span><span class="o">=</span><span class="mf">.5</span><span class="o">*</span><span class="n">pdist</span><span class="p">(</span><span class="n">residual</span><span class="p">[:,</span><span class="kc">None</span><span class="p">],</span><span class="n">metric</span><span class="o">=</span><span class="s1">'sqeuclidean'</span><span class="p">);</span> <span class="n">bins</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">85</span><span class="p">,</span><span class="mi">10</span><span class="p">);</span> <span class="n">lag</span><span class="o">=</span><span class="p">[];</span> <span class="n">gamma</span><span class="o">=</span><span class="p">[]</span>
+<span class="k">for</span> <span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">bins</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span><span class="n">bins</span><span class="p">[</span><span class="mi">1</span><span class="p">:]):</span>
+    <span class="n">sel</span><span class="o">=</span><span class="p">(</span><span class="n">d</span><span class="o">&gt;=</span><span class="n">a</span><span class="p">)</span><span class="o">&amp;</span><span class="p">(</span><span class="n">d</span><span class="o">&lt;</span><span class="n">b</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">sel</span><span class="o">.</span><span class="n">any</span><span class="p">():</span> <span class="n">lag</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">sel</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">());</span> <span class="n">gamma</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">semi</span><span class="p">[</span><span class="n">sel</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+<span class="n">fig</span><span class="p">,</span><span class="n">ax</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="mi">3</span><span class="p">));</span> <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">lag</span><span class="p">,</span><span class="n">gamma</span><span class="p">,</span><span class="s1">'o-'</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s1">'Lag distance (km)'</span><span class="p">,</span><span class="n">ylabel</span><span class="o">=</span><span class="s1">'Semivariance (m²)'</span><span class="p">,</span><span class="n">title</span><span class="o">=</span><span class="s1">'Training residual semivariogram'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="c1"># Ordinary kriging: weights sum to one. A fixed teaching range and nugget ensure stable inversion.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">krige</span><span class="p">(</span><span class="n">train_xy</span><span class="p">,</span><span class="n">vals</span><span class="p">,</span><span class="n">new_xy</span><span class="p">,</span><span class="n">range_km</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span><span class="n">nugget</span><span class="o">=</span><span class="mf">.08</span><span class="p">):</span>
+    <span class="n">n</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">vals</span><span class="p">);</span> <span class="n">sill</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">vals</span><span class="p">),</span><span class="mf">.001</span><span class="p">);</span> <span class="n">C</span><span class="o">=</span><span class="n">sill</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">cdist</span><span class="p">(</span><span class="n">train_xy</span><span class="p">,</span><span class="n">train_xy</span><span class="p">)</span><span class="o">/</span><span class="n">range_km</span><span class="p">)</span><span class="o">+</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="o">*</span><span class="n">nugget</span>
+    <span class="n">A</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">block</span><span class="p">([[</span><span class="n">C</span><span class="p">,</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="n">n</span><span class="p">,</span><span class="mi">1</span><span class="p">))],[</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span><span class="n">n</span><span class="p">)),</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">))]])</span>
+    <span class="n">rhs</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">sill</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">cdist</span><span class="p">(</span><span class="n">train_xy</span><span class="p">,</span><span class="n">new_xy</span><span class="p">)</span><span class="o">/</span><span class="n">range_km</span><span class="p">),</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span><span class="nb">len</span><span class="p">(</span><span class="n">new_xy</span><span class="p">)))])</span>
+    <span class="n">w</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="n">rhs</span><span class="p">)[:</span><span class="n">n</span><span class="p">];</span> <span class="k">return</span> <span class="n">vals</span><span class="nd">@w</span>
+<span class="n">p1</span><span class="o">=</span><span class="n">idw</span><span class="p">(</span><span class="n">xy</span><span class="p">[</span><span class="n">tr</span><span class="p">],</span><span class="n">true</span><span class="p">[</span><span class="n">tr</span><span class="p">],</span><span class="n">xy</span><span class="p">[</span><span class="n">te</span><span class="p">]);</span> <span class="n">p2</span><span class="o">=</span><span class="n">trend</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">te</span><span class="p">]);</span> <span class="n">p3</span><span class="o">=</span><span class="n">p2</span><span class="o">+</span><span class="n">krige</span><span class="p">(</span><span class="n">xy</span><span class="p">[</span><span class="n">tr</span><span class="p">],</span><span class="n">residual</span><span class="p">,</span><span class="n">xy</span><span class="p">[</span><span class="n">te</span><span class="p">]);</span> <span class="n">p4</span><span class="o">=</span><span class="n">krige</span><span class="p">(</span><span class="n">xy</span><span class="p">[</span><span class="n">tr</span><span class="p">],</span><span class="n">true</span><span class="p">[</span><span class="n">tr</span><span class="p">],</span><span class="n">xy</span><span class="p">[</span><span class="n">te</span><span class="p">])</span>
+<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">name</span><span class="p">:</span><span class="n">scores</span><span class="p">(</span><span class="n">true</span><span class="p">[</span><span class="n">te</span><span class="p">],</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span><span class="n">p</span> <span class="ow">in</span> <span class="p">[(</span><span class="s1">'IDW'</span><span class="p">,</span><span class="n">p1</span><span class="p">),(</span><span class="s1">'Ridge trend'</span><span class="p">,</span><span class="n">p2</span><span class="p">),(</span><span class="s1">'Regression kriging'</span><span class="p">,</span><span class="n">p3</span><span class="p">),(</span><span class="s1">'Ordinary kriging'</span><span class="p">,</span><span class="n">p4</span><span class="p">)]})</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="n">grid</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">100</span><span class="p">,</span><span class="mi">45</span><span class="p">),</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">100</span><span class="p">,</span><span class="mi">45</span><span class="p">)),</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">field</span><span class="o">=</span><span class="n">trend</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">make_features</span><span class="p">(</span><span class="n">grid</span><span class="p">))</span><span class="o">+</span><span class="n">krige</span><span class="p">(</span><span class="n">xy</span><span class="p">[</span><span class="n">tr</span><span class="p">],</span><span class="n">residual</span><span class="p">,</span><span class="n">grid</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span><span class="n">ax</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="mi">5</span><span class="p">));</span> <span class="n">im</span><span class="o">=</span><span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">45</span><span class="p">,</span><span class="mi">45</span><span class="p">),</span><span class="n">origin</span><span class="o">=</span><span class="s1">'lower'</span><span class="p">,</span><span class="n">extent</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">100</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">100</span><span class="p">],</span><span class="n">cmap</span><span class="o">=</span><span class="s1">'viridis'</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">tr</span><span class="p">],</span><span class="n">y</span><span class="p">[</span><span class="n">tr</span><span class="p">],</span><span class="n">s</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">c</span><span class="o">=</span><span class="s1">'white'</span><span class="p">,</span><span class="n">alpha</span><span class="o">=</span><span class="mf">.65</span><span class="p">);</span> <span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span><span class="n">label</span><span class="o">=</span><span class="s1">'Head (m)'</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s1">'East (km)'</span><span class="p">,</span><span class="n">ylabel</span><span class="o">=</span><span class="s1">'North (km)'</span><span class="p">,</span><span class="n">title</span><span class="o">=</span><span class="s1">'Synthetic regression-kriging head field'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/7ebe8a83a2e2ca9d9686a660382847ff35ee4c93f5019f7da96e0185f121f32e.png" src="../_images/7ebe8a83a2e2ca9d9686a660382847ff35ee4c93f5019f7da96e0185f121f32e.png" />
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>MAE</th>
+      <th>RMSE</th>
+      <th>R2/NSE</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>IDW</th>
+      <td>0.405</td>
+      <td>0.506</td>
+      <td>0.493</td>
+    </tr>
+    <tr>
+      <th>Ridge trend</th>
+      <td>0.515</td>
+      <td>0.649</td>
+      <td>0.166</td>
+    </tr>
+    <tr>
+      <th>Regression kriging</th>
+      <td>0.403</td>
+      <td>0.562</td>
+      <td>0.375</td>
+    </tr>
+    <tr>
+      <th>Ordinary kriging</th>
+      <td>0.249</td>
+      <td>0.312</td>
+      <td>0.807</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><img alt="../_images/c2d8a164891e919ac9399dd3fccf2ea7bcbc633cc500f0b49eef7e8380fbf89b.png" src="../_images/c2d8a164891e919ac9399dd3fccf2ea7bcbc633cc500f0b49eef7e8380fbf89b.png" />
+</div>
+</div>
+</section>
+<section id="a-physical-groundwater-solution-and-ml-surrogate">
+<h2>2. A physical groundwater solution and ML surrogate<a class="headerlink" href="#a-physical-groundwater-solution-and-ml-surrogate" title="Link to this heading">#</a></h2>
+<p>For steady one-dimensional confined flow with constant <span class="math notranslate nohighlight">\(K\)</span> and uniform volumetric source <span class="math notranslate nohighlight">\(W\)</span> (day⁻¹), <span class="math notranslate nohighlight">\(K h''+W=0\)</span>. With heads <span class="math notranslate nohighlight">\(h_0,h_L\)</span> and length <span class="math notranslate nohighlight">\(L\)</span>, the exact solution is <span class="math notranslate nohighlight">\(h=h_0+(h_L-h_0)x/L+(W/2K)x(L-x)\)</span>. Use simulated parameter scenarios; hold out whole scenarios. The exact solution stands in for a numerical solver for this simple case.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">HistGradientBoostingRegressor</span>
+<span class="n">L</span><span class="o">=</span><span class="mf">1000.</span><span class="p">;</span> <span class="n">ns</span><span class="o">=</span><span class="mi">90</span><span class="p">;</span> <span class="n">pos</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="n">L</span><span class="p">,</span><span class="mi">31</span><span class="p">);</span> <span class="n">K</span><span class="o">=</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">30</span><span class="p">,</span><span class="n">ns</span><span class="p">);</span> <span class="n">W</span><span class="o">=</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mf">8e-5</span><span class="p">,</span><span class="n">ns</span><span class="p">);</span> <span class="n">h0</span><span class="o">=</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">19</span><span class="p">,</span><span class="mi">21</span><span class="p">,</span><span class="n">ns</span><span class="p">);</span> <span class="n">hL</span><span class="o">=</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="mi">11</span><span class="p">,</span><span class="n">ns</span><span class="p">)</span>
+<span class="n">F</span><span class="o">=</span><span class="p">[];</span> <span class="n">H</span><span class="o">=</span><span class="p">[];</span> <span class="n">groups</span><span class="o">=</span><span class="p">[]</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">ns</span><span class="p">):</span>
+    <span class="n">F</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">pos</span><span class="o">/</span><span class="n">L</span><span class="p">,</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">pos</span><span class="p">),</span><span class="n">K</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">pos</span><span class="p">),</span><span class="n">W</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">*</span><span class="mf">1e5</span><span class="p">),</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">pos</span><span class="p">),</span><span class="n">h0</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">pos</span><span class="p">),</span><span class="n">hL</span><span class="p">[</span><span class="n">i</span><span class="p">])]))</span>
+    <span class="n">H</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">h0</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">+</span><span class="p">(</span><span class="n">hL</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">-</span><span class="n">h0</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="o">*</span><span class="n">pos</span><span class="o">/</span><span class="n">L</span><span class="o">+</span><span class="n">W</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">K</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="o">*</span><span class="n">pos</span><span class="o">*</span><span class="p">(</span><span class="n">L</span><span class="o">-</span><span class="n">pos</span><span class="p">));</span> <span class="n">groups</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="n">i</span><span class="p">]</span><span class="o">*</span><span class="nb">len</span><span class="p">(</span><span class="n">pos</span><span class="p">))</span>
+<span class="n">F</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">(</span><span class="n">F</span><span class="p">);</span> <span class="n">H</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">H</span><span class="p">);</span> <span class="n">groups</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">groups</span><span class="p">)</span>
+<span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="o">=</span><span class="nb">next</span><span class="p">(</span><span class="n">GroupShuffleSplit</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">test_size</span><span class="o">=</span><span class="mf">.25</span><span class="p">,</span><span class="n">random_state</span><span class="o">=</span><span class="mi">829</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">F</span><span class="p">,</span><span class="n">groups</span><span class="o">=</span><span class="n">groups</span><span class="p">))</span>
+<span class="n">m</span><span class="o">=</span><span class="n">HistGradientBoostingRegressor</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">130</span><span class="p">,</span><span class="n">random_state</span><span class="o">=</span><span class="mi">829</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="n">a</span><span class="p">],</span><span class="n">H</span><span class="p">[</span><span class="n">a</span><span class="p">]);</span> <span class="n">pred</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">F</span><span class="p">[</span><span class="n">b</span><span class="p">]);</span> <span class="nb">print</span><span class="p">(</span><span class="s1">'Held-out scenario skill:'</span><span class="p">,</span><span class="n">scores</span><span class="p">(</span><span class="n">H</span><span class="p">[</span><span class="n">b</span><span class="p">],</span><span class="n">pred</span><span class="p">))</span>
+<span class="n">s</span><span class="o">=</span><span class="n">groups</span><span class="p">[</span><span class="n">b</span><span class="p">][</span><span class="mi">0</span><span class="p">];</span> <span class="n">mask</span><span class="o">=</span><span class="n">groups</span><span class="p">[</span><span class="n">b</span><span class="p">]</span><span class="o">==</span><span class="n">s</span>
+<span class="n">fig</span><span class="p">,</span><span class="n">ax</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="mf">3.5</span><span class="p">));</span> <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span><span class="n">H</span><span class="p">[</span><span class="n">b</span><span class="p">][</span><span class="n">mask</span><span class="p">],</span><span class="n">label</span><span class="o">=</span><span class="s1">'Physical solution'</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span><span class="n">pred</span><span class="p">[</span><span class="n">mask</span><span class="p">],</span><span class="s1">'--'</span><span class="p">,</span><span class="n">label</span><span class="o">=</span><span class="s1">'ML surrogate'</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s1">'Distance (m)'</span><span class="p">,</span><span class="n">ylabel</span><span class="o">=</span><span class="s1">'Head (m)'</span><span class="p">,</span><span class="n">title</span><span class="o">=</span><span class="s1">'One unseen parameter scenario'</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Boundary errors (m):'</span><span class="p">,</span><span class="n">pred</span><span class="p">[</span><span class="n">mask</span><span class="p">][[</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span><span class="o">-</span><span class="n">H</span><span class="p">[</span><span class="n">b</span><span class="p">][</span><span class="n">mask</span><span class="p">][[</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Held-out scenario skill: {'MAE': 0.10680117595778245, 'RMSE': np.float64(0.14804887163127475), 'R2/NSE': 0.997735918113198}
+</pre></div>
+</div>
+<img alt="../_images/44269349b2a908e042c700f6010554f20c856187fb2e92b95d68b418b744dbbf.png" src="../_images/44269349b2a908e042c700f6010554f20c856187fb2e92b95d68b418b744dbbf.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Boundary errors (m): [0.05975268 0.10891686]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="physics-informed-neural-network-with-hard-boundary-conditions">
+<h2>3. Physics-informed neural network with hard boundary conditions<a class="headerlink" href="#physics-informed-neural-network-with-hard-boundary-conditions" title="Link to this heading">#</a></h2>
+<p>For one nondimensional coordinate <span class="math notranslate nohighlight">\(u=x/L\)</span>, use the equation <span class="math notranslate nohighlight">\(d^2h/du^2+WL^2/K=0\)</span>. Construct <span class="math notranslate nohighlight">\(h_	heta(u)=h_0+(h_L-h_0)u+u(1-u)N_	heta(u)\)</span>, so the prescribed boundary heads are exact. Fit sparse noisy interior observations and a residual penalty. Compare the two losses on the exact solution. This is not a heterogeneous MODFLOW replacement.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
+<span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">829</span><span class="p">);</span> <span class="n">torch</span><span class="o">.</span><span class="n">set_num_threads</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">k0</span><span class="o">=</span><span class="mf">12.</span><span class="p">;</span> <span class="n">w0</span><span class="o">=</span><span class="mf">4e-5</span><span class="p">;</span> <span class="n">b0</span><span class="o">=</span><span class="mf">20.</span><span class="p">;</span> <span class="n">bL</span><span class="o">=</span><span class="mf">10.</span><span class="p">;</span> <span class="n">forcing</span><span class="o">=</span><span class="n">w0</span><span class="o">*</span><span class="n">L</span><span class="o">**</span><span class="mi">2</span><span class="o">/</span><span class="n">k0</span>
+<span class="n">uobs</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">.2</span><span class="p">],[</span><span class="mf">.5</span><span class="p">],[</span><span class="mf">.8</span><span class="p">]],</span><span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">exact</span><span class="p">(</span><span class="n">u</span><span class="p">):</span> <span class="k">return</span> <span class="n">b0</span><span class="o">+</span><span class="p">(</span><span class="n">bL</span><span class="o">-</span><span class="n">b0</span><span class="p">)</span><span class="o">*</span><span class="n">u</span><span class="o">+</span><span class="mf">.5</span><span class="o">*</span><span class="n">forcing</span><span class="o">*</span><span class="n">u</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">u</span><span class="p">)</span>
+<span class="n">yobs</span><span class="o">=</span><span class="n">exact</span><span class="p">(</span><span class="n">uobs</span><span class="p">)</span><span class="o">+</span><span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">.08</span><span class="p">],[</span><span class="o">-</span><span class="mf">.15</span><span class="p">],[</span><span class="mf">.1</span><span class="p">]])</span>
+<span class="n">u_test</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">101</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span><span class="n">ax</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">4</span><span class="p">));</span> <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">u_test</span><span class="p">,</span><span class="n">exact</span><span class="p">(</span><span class="n">u_test</span><span class="p">),</span><span class="s1">'k'</span><span class="p">,</span><span class="n">label</span><span class="o">=</span><span class="s1">'Exact'</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">lam</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">.1</span><span class="p">]:</span>
+    <span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">829</span><span class="p">);</span> <span class="n">net</span><span class="o">=</span><span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">16</span><span class="p">),</span><span class="n">nn</span><span class="o">.</span><span class="n">Tanh</span><span class="p">(),</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span><span class="mi">16</span><span class="p">),</span><span class="n">nn</span><span class="o">.</span><span class="n">Tanh</span><span class="p">(),</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span><span class="mi">1</span><span class="p">));</span> <span class="n">opt</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">net</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span><span class="n">lr</span><span class="o">=</span><span class="mf">.01</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">hnet</span><span class="p">(</span><span class="n">u</span><span class="p">):</span> <span class="k">return</span> <span class="n">b0</span><span class="o">+</span><span class="p">(</span><span class="n">bL</span><span class="o">-</span><span class="n">b0</span><span class="p">)</span><span class="o">*</span><span class="n">u</span><span class="o">+</span><span class="n">u</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">u</span><span class="p">)</span><span class="o">*</span><span class="n">net</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">500</span><span class="p">):</span>
+        <span class="n">uc</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">40</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">requires_grad_</span><span class="p">(</span><span class="kc">True</span><span class="p">);</span> <span class="n">hc</span><span class="o">=</span><span class="n">hnet</span><span class="p">(</span><span class="n">uc</span><span class="p">);</span> <span class="n">dh</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">autograd</span><span class="o">.</span><span class="n">grad</span><span class="p">(</span><span class="n">hc</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span><span class="n">uc</span><span class="p">,</span><span class="n">create_graph</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">0</span><span class="p">];</span> <span class="n">d2h</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">autograd</span><span class="o">.</span><span class="n">grad</span><span class="p">(</span><span class="n">dh</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span><span class="n">uc</span><span class="p">,</span><span class="n">create_graph</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">data_loss</span><span class="o">=</span><span class="p">((</span><span class="n">hnet</span><span class="p">(</span><span class="n">uobs</span><span class="p">)</span><span class="o">-</span><span class="n">yobs</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">();</span> <span class="n">physics_loss</span><span class="o">=</span><span class="p">((</span><span class="n">d2h</span><span class="o">+</span><span class="n">forcing</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">();</span> <span class="n">loss</span><span class="o">=</span><span class="n">data_loss</span><span class="o">+</span><span class="n">lam</span><span class="o">*</span><span class="n">physics_loss</span><span class="p">;</span> <span class="n">opt</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">();</span> <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">();</span> <span class="n">opt</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+    <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span> <span class="n">pp</span><span class="o">=</span><span class="n">hnet</span><span class="p">(</span><span class="n">u_test</span><span class="p">)</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Physics weight'</span><span class="p">,</span><span class="n">lam</span><span class="p">,</span><span class="s1">'Exact solution RMSE'</span><span class="p">,</span><span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">pp</span><span class="o">-</span><span class="n">exact</span><span class="p">(</span><span class="n">u_test</span><span class="p">)</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">ravel</span><span class="p">())</span><span class="o">**</span><span class="mi">2</span><span class="p">)),</span><span class="mi">4</span><span class="p">),</span><span class="s1">'Collocation residual MSE'</span><span class="p">,</span><span class="nb">round</span><span class="p">(</span><span class="n">physics_loss</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span><span class="mi">5</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">u_test</span><span class="p">,</span><span class="n">pp</span><span class="p">,</span><span class="s1">'--'</span><span class="p">,</span><span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">'Neural, lambda=</span><span class="si">{</span><span class="n">lam</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">uobs</span><span class="p">,</span><span class="n">yobs</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="s1">'red'</span><span class="p">,</span><span class="n">label</span><span class="o">=</span><span class="s1">'Sparse synthetic data'</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s1">'x/L'</span><span class="p">,</span><span class="n">ylabel</span><span class="o">=</span><span class="s1">'Head (m)'</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Physics weight 0.0 Exact solution RMSE 0.0829 Collocation residual MSE 123.51268
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Physics weight 0.1 Exact solution RMSE 0.002 Collocation residual MSE 0.00053
+</pre></div>
+</div>
+<img alt="../_images/9249f18165f0ba653d4398fcf6c69676e5dc1b82300ce0d6c19daf0d231120bb.png" src="../_images/9249f18165f0ba653d4398fcf6c69676e5dc1b82300ce0d6c19daf0d231120bb.png" />
+</div>
+</div>
+</section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Vary spatial block size and compare errors. Explain why different blocks represent different deployment distances.</p></li>
+<li><p>Change the kriging covariance range and nugget using training-only validation. Compare residual semivariograms and test results after selecting parameters.</p></li>
+<li><p>Modify the physical scenario ensemble to include lower K. Test surrogate extrapolation and boundary violations.</p></li>
+<li><p>Vary the physics-loss weight in the neural network and assess data fit, residual and solution accuracy separately.</p></li>
+<li><p>Propose a real MODFLOW 6 experiment using FloPy and a scenario-level split; specify calibration observations and independent validation.</p></li>
+</ol>
+<p><strong>Deliverable:</strong> spatial comparison, a head map, surrogate error plot and physics-residual discussion.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./labs"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../chapters/06-integration.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Chapter 6. Integration of AI with GIS, Remote Sensing, Geostatistics, and Numerical Modeling</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../chapters/07-evaluation.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Chapter 7. Model Performance Evaluation, Interpretability, and Uncertainty Analysis</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#idw-trend-learning-and-residual-interpolation">1. IDW, trend learning and residual interpolation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-physical-groundwater-solution-and-ml-surrogate">2. A physical groundwater solution and ML surrogate</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physics-informed-neural-network-with-hard-boundary-conditions">3. Physics-informed neural network with hard boundary conditions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Geol 829 | Mekelle University
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
