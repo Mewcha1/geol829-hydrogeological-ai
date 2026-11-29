@@ -1,0 +1,4 @@
+:root { --pst-color-primary: #176b72; --pst-color-link: #176b72; }
+.bd-content h1 { letter-spacing: -0.025em; }
+.bd-content h2 { border-bottom: 1px solid #d5e3e5; padding-bottom: .3rem; }
+.bd-content table { font-size: .92em; }
